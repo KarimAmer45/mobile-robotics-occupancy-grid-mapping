@@ -1,0 +1,25 @@
+# Occupancy Grid Mapping
+
+Occupancy grid mapping with known robot poses and range measurements. The solution uses log-odds updates, Bresenham ray tracing, and an inverse sensor model to recover a grid map from laser scans.
+
+## Run
+
+```bash
+python - <<'PY'
+import numpy as np
+import ex2
+
+map_size = 100
+map_res = 0.25
+prior = 0.5
+prob_free = 0.4
+prob_occ = 0.85
+
+poses = np.loadtxt("poses.data", delimiter=",")
+ranges = np.loadtxt("ranges.data", delimiter=",")
+grid = ex2.init_gridmap(map_size, map_res) + prior
+grid = ex2.grid_mapping_with_known_poses(poses, ranges, map_res, grid, prior, prob_free, prob_occ)
+print(grid.shape, grid.min(), grid.max())
+ex2.plot_gridmap(grid)
+PY
+```
