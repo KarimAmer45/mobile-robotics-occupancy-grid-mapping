@@ -7,7 +7,7 @@ Occupancy grid mapping with known robot poses and range measurements. The soluti
 ```bash
 python - <<'PY'
 import numpy as np
-import ex2
+import mobile_robotics_occupancy_grid_mapping as occupancy_grid_mapping
 
 map_size = 100
 map_res = 0.25
@@ -17,10 +17,10 @@ prob_occ = 0.85
 
 poses = np.loadtxt("poses.data", delimiter=",")
 ranges = np.loadtxt("ranges.data", delimiter=",")
-grid = ex2.init_gridmap(map_size, map_res) + prior
-grid = ex2.grid_mapping_with_known_poses(poses, ranges, map_res, grid, prior, prob_free, prob_occ)
+grid = occupancy_grid_mapping.init_gridmap(map_size, map_res) + prior
+grid = occupancy_grid_mapping.grid_mapping_with_known_poses(poses, ranges, map_res, grid, prior, prob_free, prob_occ)
 print(grid.shape, grid.min(), grid.max())
-ex2.plot_gridmap(grid)
+occupancy_grid_mapping.plot_gridmap(grid)
 PY
 ```
 
