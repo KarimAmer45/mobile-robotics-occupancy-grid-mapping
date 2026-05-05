@@ -24,21 +24,21 @@ occupancy_grid_mapping.plot_gridmap(grid)
 PY
 ```
 
-## Result screenshots
+## Mapping output
 
 ![mobile-robotics-occupancy-grid-mapping result screenshot](docs/results/result-screenshot.png)
 
 Occupancy grid recovered from known robot poses and range scans.
 
 
-## What this demonstrates
+## Mapping workflow
 
 - Log-odds occupancy updates with Bresenham ray tracing.
 - Inverse sensor modeling from range measurements and known poses.
 - A compact mapping pipeline for probabilistic robotics fundamentals.
 
 
-## Limitations and next steps
+## Validation notes
 
 - The mapping assumes known poses rather than solving SLAM jointly.
 - Sensor parameters are fixed for the included dataset.
